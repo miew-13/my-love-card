@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Love letter💌</title>
+    <style>
+        /* Minecraft Font & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: #ffe0e6;
+    overflow-x: hidden;
+    image-rendering: pixelated;
+}
+
+/* Pixel Background */
+.pixel-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            #ffd1dc 0px,
+            #ffd1dc 4px,
+            #ffb6c1 4px,
+            #ffb6c1 8px
+        );
+    z-index: -2;
+}
+
+.cloud {
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    background: #fff0f5;
+    box-shadow: 
+        20px 0 0 #fff0f5,
+        40px 0 0 #fff0f5,
+        10px -10px 0 #fff0f5,
+        30px -10px 0 #fff0f5;
+    animation: float 25s infinite linear;
+}
+
+.cloud1 { top: 15%; left: -100px; animation-delay: 0s; }
+.cloud2 { top: 45%; left: -100px; animation-delay: -8s; }
+.cloud3 { top: 75%; left: -100px; animation-delay: -16s; }
+
+@keyframes float {
+    to { transform: translateX(calc(100vw + 100px)); }
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: twinkle 3s infinite;
+}
+
+.star:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+.star:nth-child(2) { top: 30%; left: 80%; animation-delay: 1s; }
+.star:nth-child(3) { top: 60%; left: 50%; animation-delay: 2s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Envelope Container */
+.envelope-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mc-envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #d4a574;
+    border: 4px solid #8b6914;
+    box-shadow: 
+        0 8px 0 #8b6914,
+        0 16px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.mc-envelope:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 60px solid #b8935f;
+    border-top: 4px solid #8b6914;
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 170px;
+    background: #d4a574;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-top: 4px solid #8b6914;
+}
+
+.heart-seal {
+    font-size: 2.5rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.envelope-text {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #8b4513;
+}
+
+.mc-stamp {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff6b9d;
+    color: white;
+    padding: 5px 8px;
+    font-size: 0.6rem;
+    border: 2px solid #fff;
+}
+
+.click-hint {
+    margin-top: 20px;
+    font-size: 0.7rem;
+    color: #8b4513;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.floating-hearts {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+.floating-hearts span {
+    font-size: 1.2rem;
+    animation: floatUp 3s infinite ease-in-out;
+}
+
+.floating-hearts span:nth-child(2) { animation-delay: 1s; }
+.floating-hearts span:nth-child(3) { animation-delay: 2s; }
+
+@keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Letter Modal */
+.letter-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.letter-content {
+    position: relative;
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff0f5;
+    border: 4px solid #ff6b9d;
+    box-shadow: 
+        0 8px 0 #e84393,
+        0 16px 40px rgba(0,0,0,0.3);
+    padding: 40px 30px;
+    animation: letterFloat 0.8s ease-out;
+}
+
+@keyframes letterFloat {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ff6b9d;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 0 #e84393,
+        0 6px 10px rgba(0,0,0,0.2);
+    transition: all 0.1s ease;
+}
+
+.close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 0 #e84393,
+        0 8px 15px rgba(0,0,0,0.3);
+}
+
+.close-btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 #e84393,
+        0 4px 5px rgba(0,0,0,0.2);
+}
+
+/* Letter Header */
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pixel-heart {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #ff6b9d;
+    transform: rotate(45deg);
+    position: relative;
+    margin: 0 auto 15px;
+    animation: beat 1s infinite;
+}
+
+.pixel-heart::before,
+.pixel-heart::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #ff6b9d;
+}
+
+.pixel-heart::before {
+    left: -12px;
+    top: 0;
+}
+
+.pixel-heart::after {
+    left: 0;
+    top: -12px;
+}
+
+@keyframes beat {
+    0%, 100% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(45deg) scale(1.1); }
+}
+
+.letter-title {
+    color: #d63031;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+/* Intro Section */
+.intro-section {
+    margin-bottom: 30px;
+}
+
+.intro-section h2 {
+    color: #8b4513;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.player-card {
+    display: flex;
+    gap: 20px;
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border: 3px solid #8b4513;
+    box-shadow: 0 4px 0 #654321;
+}
+
+.mc-avatar {
+    width: 80px;
+    height: 80px;
+    background: #fdbcb4;
+    border: 3px solid #8b4513;
+    position: relative;
+}
+
+.mc-avatar::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 50px;
+    background: #fdbcb4;
+    box-shadow: 
+        -10px -10px 0 #8b4513,
+        10px -10px 0 #8b4513,
+        0 -20px 0 #8b4513,
+        -5px 5px 0 #d4a574,
+        5px 5px 0 #d4a574;
+}
+
+.player-stats {
+    flex: 1;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.6rem;
+}
+
+.stat-label {
+    color: #8b4513;
+}
+
+.stat-value {
+    color: #2d3436;
+}
+
+/* Love Message */
+.love-message {
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border: 3px solid #ff6b9d;
+    box-shadow: 0 4px 0 #e84393;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.love-message p {
+    font-size: 0.7rem;
+    line-height: 1.8;
+    color: #2d3436;
+    margin-bottom: 10px;
+}
+
+.explode {
+    color: #e84393;
+    font-size: 0.8rem;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+.question {
+    font-size: 0.8rem;
+    color: #d63031;
+    margin-top: 15px;
+}
+
+/* Flower Section */
+.flower-section {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.flower-section h3 {
+    color: #8b4513;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+}
+
+.flower-bouquet {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.flower {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: bounce 2s infinite;
+}
+
+.flower:nth-child(2) { animation-delay: 0.3s; }
+.flower:nth-child(3) { animation-delay: 0.6s; }
+.flower:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.flower:hover {
+    transform: scale(1.3) rotate(10deg);
+}
+
+.gift-flower-btn {
+    background: linear-gradient(135deg, #ff6b9d, #e84393);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.6rem;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 0 #c44569,
+        0 6px 10px rgba(0,0,0,0.2);
+    transition: all 0.1s ease;
+}
+
+.gift-flower-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 0 #c44569,
+        0 8px 15px rgba(0,0,0,0.3);
+}
+
+.gift-flower-btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 #c44569,
+        0 4px 5px rgba(0,0,0,0.2);
+}
+
+/* Proposal Section */
+.proposal-section {
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border: 3px solid #8b4513;
+    box-shadow: 0 4px 0 #654321;
+    text-align: center;
+}
+
+.chat-bubble {
+    background: #fff0f5;
+    border: 2px solid #ff6b9d;
+    padding: 10px;
+    font-size: 0.7rem;
+    color: #d63031;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.chat-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #ff6b9d;
+}
+
+.choice-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.choice-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 0 #aaa,
+        0 6px 10px rgba(0,0,0,0.25);
+    transition: all 0.1s ease;
+}
+
+.choice-btn:hover {
+    transform: translateY(-2px);
+}
+
+.choice-btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 #aaa,
+        0 4px 5px rgba(0,0,0,0.2);
+}
+
+.choice-btn.yes {
+    background: #4caf50;
+    color: white;
+    box-shadow: 
+        0 4px 0 #388e3c,
+        0 6px 10px rgba(0,0,0,0.25);
+}
+
+.choice-btn.no {
+    background: #e74c3c;
+    color: white;
+    box-shadow: 
+        0 4px 0 #c0392b,
+        0 6px 10px rgba(0,0,0,0.25);
+}
+
+.result-message {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: #d63031;
+    text-align: center;
+    display: none;
+}
+
+.result-message.show {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Falling Flowers */
+.falling-flowers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fall-flower {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: fall 8s infinite linear;
+}
+
+.fall-flower:nth-child(1) { left: 10%; animation-delay: 0s; }
+.fall-flower:nth-child(2) { left: 30%; animation-delay: 2s; }
+.fall-flower:nth-child(3) { left: 50%; animation-delay: 4s; }
+.fall-flower:nth-child(4) { left: 70%; animation-delay: 6s; }
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mc-envelope {
+        width: 280px;
+        height: 180px;
+    }
+    
+    .envelope-flap {
+        border-left: 140px solid transparent;
+        border-right: 140px solid transparent;
+        border-bottom: 50px solid #b8935f;
+    }
+    
+    .letter-content {
+        margin: 20px 10px;
+        padding: 30px 15px;
+    }
+    
+    .player-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .letter-title {
+        font-size: 1rem;
+    }
+    
+    .choice-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- พื้นหลังแบบ pixel -->
+    <div class="pixel-background">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="stars">
+            <div class="star">⭐</div>
+            <div class="star">✨</div>
+            <div class="star">💫</div>
+        </div>
+    </div>
+
+    <!-- ซองจดหมายหน้าแรก -->
+    <div class="envelope-container" id="envelopeContainer" onclick="openLetter()">
+        <div class="mc-envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <div class="heart-seal">💗</div>
+                <div class="envelope-text">TO: MY LOVE</div>
+                <div class="mc-stamp">MC ❤️</div>
+            </div>
+        </div>
+        <div class="click-hint">[ CLICK TO OPEN ]</div>
+        <div class="floating-hearts">
+            <span>💕</span>
+            <span>💖</span>
+            <span>💗</span>
+        </div>
+    </div>
+
+    <!-- จดหมายที่เปิดแล้ว -->
+    <div class="letter-modal" id="letterModal">
+        <div class="letter-content">
+            <button class="close-btn" onclick="closeLetter()">✖</button>
+            
+            <!-- หัวจดหมาย -->
+            <header class="letter-header">
+                <div class="pixel-heart"></div>
+                <h1 class="letter-title">A love letter to you 💌</h1>
+            </header>
+
+            <!-- แนะนำตัว -->
+            <section class="intro-section">
+                <h2>[ Player Info ]</h2>
+                <div class="player-card">
+                    <div class="mc-avatar"></div>
+                    <div class="player-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">NAME:</span>
+                            <span class="stat-value">[ M ]</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">LEVEL:</span>
+                            <span class="stat-value">[ 19 ]</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">JOB:</span>
+                            <span class="stat-value">[  ]</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">STATUS:</span>
+                            <span class="stat-value"> ??? 🤔</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ข้อความจีบ -->
+            <section class="love-message">
+                <p>Hey Player 2! 🎮</p>
+                <p>She is the creeper who stole my heart <span class="explode">💥 EXPLODE 💥</span></p>
+                <p>It's like having a full inventory of diamonds every time I see her. 💎</p>
+                <p>I fell in love with you from the first time I met you 🤍</p>
+                <p class="question">Will you be my girl? 💕</p>
+            </section>
+
+            <!-- ช่อดอกไม้ -->
+            <section class="flower-section">
+                <h3>[ Pixel Flowers ] 💐</h3>
+                <div class="flower-bouquet">
+                    <div class="flower" data-flower="rose">🌹</div>
+                    <div class="flower" data-flower="tulip">🌷</div>
+                    <div class="flower" data-flower="sunflower">🌻</div>
+                    <div class="flower" data-flower="cherry">🌸</div>
+                </div>
+                <button class="gift-flower-btn" onclick="giveFlowers()">Send her flowers 💕</button>
+            </section>
+
+            <!-- กล่องตอบแบบเกม -->
+            <section class="proposal-section">
+                <div class="chat-bubble">Will you be my girl? 💕</div>
+                <div class="choice-container">
+                    <button class="choice-btn yes" onclick="handleYes()">Yes 💖</button>
+                    <button class="choice-btn no" id="noBtn" onclick="handleNo()">No ❌</button>
+                </div>
+                <div id="result" class="result-message"></div>
+            </section>
+
+            <!-- ดอกไม้ร่วง -->
+            <div class="falling-flowers">
+                <div class="fall-flower">🌹</div>
+                <div class="fall-flower">🌷</div>
+                <div class="fall-flower">🌻</div>
+                <div class="fall-flower">🌸</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // เปิดจดหมาย
+function openLetter() {
+    const envelope = document.getElementById('envelopeContainer');
+    const modal = document.getElementById('letterModal');
+    
+    envelope.style.display = 'none';
+    modal.style.display = 'block';
+    
+    // เล่นเสียงเปิดจดหมาย
+    playOpenSound();
+    
+    // สร้างหัวใจพิกเซล
+    createPixelHearts();
+}
+
+// ปิดจดหมาย
+function closeLetter() {
+    const envelope = document.getElementById('envelopeContainer');
+    const modal = document.getElementById('letterModal');
+    
+    modal.style.display = 'none';
+    envelope.style.display = 'flex';
+}
+
+// ส่งดอกไม้
+function giveFlowers() {
+    const flowers = document.querySelectorAll('.flower');
+    
+    flowers.forEach((flower, index) => {
+        setTimeout(() => {
+            flower.style.animation = 'flowerFly 1s ease-out forwards';
+        }, index * 100);
+    });
+    
+    setTimeout(() => {
+        showMessage('ดอกไม้ถูกส่งไปหาเธอแล้ว! 💕');
+        resetFlowers();
+    }, 1500);
+}
+
+function resetFlowers() {
+    setTimeout(() => {
+        document.querySelectorAll('.flower').forEach(flower => {
+            flower.style.animation = 'bounce 2s infinite';
+        });
+    }, 2000);
+}
+
+// จีบสำเร็จ
+function handleYes() {
+    const result = document.getElementById('result');
+    result.textContent = 'เย้! เราจะสร้างโลกสวย ๆ ด้วยกันนะ 💖';
+    result.classList.add('show');
+    playYesSound();
+    lockChoices();
+}
+
+// จีบไม่สำเร็จ - ปุ่มวิ่งหนี
+function handleNo() {
+    const noBtn = document.getElementById('noBtn');
+    noBtn.classList.add('running');
+    playNoSound();
+    
+    setTimeout(() => {
+        noBtn.style.display = 'none';
+        const result = document.getElementById('result');
+        result.textContent = 'ฮ่า ๆ จับไม่ได้ละ! แต่รักเธอตลอดนะ 💕';
+        result.classList.add('show');
+        lockChoices();
+    }, 1000);
+}
+
+function lockChoices() {
+    document.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+}
+
+function showMessage(msg) {
+    const messageBox = document.createElement('div');
+    messageBox.textContent = msg;
+    messageBox.style.cssText = `
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #ff6b9d, #e84393); color: white;
+        padding: 15px 25px; font-size: 0.8rem; z-index: 10000;
+        box-shadow: 0 4px 0 #c44569, 0 6px 10px rgba(0,0,0,.3);
+        border: 2px solid white; animation: fadeInOut 2s ease-in-out;
+    `;
+    document.body.appendChild(messageBox);
+    setTimeout(() => messageBox.remove(), 2000);
+}
+
+// เสียงพิกเซล
+function playOpenSound() {
+    pixelBeep(800, 0.15);
+    pixelBeep(1000, 0.15);
+}
+
+function playYesSound() {
+    pixelBeep(880, 0.15);
+    pixelBeep(1100, 0.15);
+    pixelBeep(1320, 0.2);
+}
+
+function playNoSound() {
+    pixelBeep(440, 0.1);
+    pixelBeep(330, 0.1);
+    pixelBeep(220, 0.15);
+}
+
+function pixelBeep(freq, dur) {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = freq;
+    osc.connect(g);
+    g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+}
+
+// หัวใจพิกเซลลอย
+function createPixelHearts() {
+    for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.cssText = `
+                position: fixed; left: ${Math.random() * 100}%; top: 100%;
+                font-size: 1.5rem; z-index: 9999; pointer-events: none;
+                animation: heartFloat 3s ease-out forwards;
+            `;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }, i * 150);
+    }
+}
+
+// CSS เพิ่มเติมสำหรับ animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes heartFloat {
+        to {
+            transform: translateY(-100vh) scale(0.5) rotate(360deg);
+            opacity: 0;
+        }
+    }
+    @keyframes fadeInOut {
+        0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes flowerFly {
+        to {
+            transform: translate(200px, -200px) scale(2);
+            opacity: 0;
+        }
+    }
+    .choice-btn.no.running {
+        animation: runAway 1s forwards;
+        pointer-events: none;
+    }
+    @keyframes runAway {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(80px, -30px); }
+        50% { transform: translate(-60px, 20px); }
+        75% { transform: translate(40px, -15px); }
+        100% { transform: translate(-200px, -100px); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+
+// คลิกที่หน้าจอสร้าง sparkle เล็กน้อย
+document.addEventListener('click', (e) => {
+    if (Math.random() > 0.) {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = '✨';
+        sparkle.style.cssText = `
+            position: fixed; left: ${e.clientX}px; top: ${e.clientY}px;
+            font-size: 1.2rem; pointer-events: none; z-index: 9999;
+            animation: sparkleAnim 1s ease-out forwards;
+        `;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+});
+
+const sparkleStyle = document.createElement('style');
+sparkleStyle.textContent = `
+    @keyframes sparkleAnim {
+        to {
+            transform: translateY(-30px) scale(1.5);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(sparkleStyle);
+    </script>
+</body>
+</html>
